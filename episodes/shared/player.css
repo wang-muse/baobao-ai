@@ -93,3 +93,7 @@ h1{font-size:28px;margin:8px 0 4px}
 .icon-card{width:27%}.icon-card.wide{width:34%}
 .icon-name{font-size:18px}.icon-phon,.icon-co{font-size:14px;line-height:1.35}
 .family .icon-name{font-size:13px}
+.scene.active .icon-tile .line{animation:clipReveal 1.6s ease forwards,lineFade 1s ease forwards;animation-delay:0s,1.5s}
+.scene.active .dly1 .line{animation-delay:calc(var(--reveal-dur,8s)*.38),calc(var(--reveal-dur,8s)*.38 + 1.5s)}
+.scene.active .dly2 .line{animation-delay:calc(var(--reveal-dur,8s)*.68),calc(var(--reveal-dur,8s)*.68 + 1.5s)}
+@keyframes lineFade{to{opacity:0}}
