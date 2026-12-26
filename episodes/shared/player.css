@@ -90,3 +90,6 @@ h1{font-size:28px;margin:8px 0 4px}
 .scene.active .dly2 .lbl{animation-delay:calc(var(--reveal-dur,8s)*.68 + 1.1s)}
 .family{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:center}
 .family .icon-card{width:100%}.family .icon-name{font-size:16px}
+.icon-card{width:27%}.icon-card.wide{width:34%}
+.icon-name{font-size:18px}.icon-phon,.icon-co{font-size:14px;line-height:1.35}
+.family .icon-name{font-size:13px}
