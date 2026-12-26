@@ -40,7 +40,7 @@ function card(name,label,phon,co,dly,wide){
  +(phon?'<div class="icon-phon">'+phon+'</div>':'')
  +'<div class="icon-co">'+co+'</div></div></div>';
 }
-function manSvg(x){return '<svg viewBox="0 0 360 150" style="width:100%;height:110px">'+man(x,82,0.82,'ai','happy')+'</svg>';}
+function manSvg(x){return '<svg viewBox="0 0 360 150" style="width:100%;height:68px">'+man(x,82,0.82,'ai','happy')+'</svg>';}
 var EPISODE={
  title:'第二集 · 先认认邻居们',
  scenes:[
