@@ -66,6 +66,27 @@ footer p{font-size:20px}
  .btn{width:100%;text-align:center}
  body{font-size:17px}
 }
+
+.gloss{margin-top:10px;font-size:18px;color:#666}
+.hug-tag{cursor:pointer;font-family:inherit}
+#heroMan{transition:transform .35s}
+#heroMan.hugging{transform:translateY(-14px) scale(1.05) rotate(-2deg)}
+#heroMan .cheek{transition:r .3s}
+.hug-bubble{display:none;margin-top:14px;background:#fff;border:3px solid var(--ink);border-radius:16px 20px 14px 22px;padding:14px 18px;font-size:20px;font-weight:700;box-shadow:4px 4px 0 var(--orange)}
+.hug-bubble.show{display:block}
+.card{cursor:pointer}
+.card:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.card .more{color:var(--orange);font-weight:800;margin-top:10px}
+.modal{display:none;position:fixed;inset:0;background:rgba(34,34,34,.55);z-index:50;padding:18px;overflow:auto}
+.modal.open{display:block}
+.modal-box{background:var(--paper);max-width:640px;margin:40px auto;border:3px solid var(--ink);border-radius:20px;padding:28px;box-shadow:6px 6px 0 var(--ink)}
+.modal-box h3{font-size:30px;margin:0 0 14px}
+.modal-box p,.modal-box li{font-size:20px}
+.modal-box ol{padding-left:26px}
+.try{background:var(--yellow);border:2px dashed var(--ink);border-radius:14px;padding:14px 18px;font-weight:800}
+.back-btn{margin-top:20px;font-size:21px;font-weight:800;padding:16px 28px;border:3px solid var(--ink);border-radius:14px;background:var(--orange);color:#fff;cursor:pointer;box-shadow:4px 4px 0 var(--ink);font-family:inherit;width:100%}
+.icon svg{display:block}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -89,30 +110,30 @@ footer p{font-size:20px}
 </div>
 </div>
 <div class="hero-art">
-<svg width="300" height="300" viewBox="0 0 100 100" role="img" aria-label="抱抱AI小人，张开胳膊">
+<svg id="heroMan" width="300" height="300" viewBox="0 0 100 100" role="img" aria-label="抱抱AI小人，张开胳膊">
 <path d="M50 4 v14" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="5" r="4.5" fill="#f97316" stroke="#222" stroke-width="3"/>
 <circle cx="50" cy="40" r="23" fill="#fff" stroke="#222" stroke-width="3.5"/>
 <circle cx="42" cy="38" r="2.6" fill="#222"/><circle cx="58" cy="38" r="2.6" fill="#222"/>
 <path d="M42 47 q8 7 16 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
-<circle cx="34" cy="46" r="5.5" fill="#fdba74"/><circle cx="66" cy="46" r="5.5" fill="#fdba74"/>
+<circle class="cheek" cx="34" cy="46" r="5.5" fill="#fdba74"/><circle class="cheek" cx="66" cy="46" r="5.5" fill="#fdba74"/>
 <path d="M30 74 q-18-4-24-22 M70 74 q18-4 24-22" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
 <path d="M36 88 q14-12 28 0" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
 <path d="M14 18 q4-6 10-4 M86 18 q-4-6-10-4" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
 </svg>
-<p><span class="tag">来，抱一下 🤗</span></p>
+<p><button class="tag hug-tag" id="hugBtn" type="button">来，抱一下 🤗</button></p><div class="hug-bubble" id="hugBubble" role="status"></div>
 </div>
 </div>
 
 <section id="life">
 <h2><span class="under">AI过日子</span></h2>
 <p class="sub">不用学新本事。看看身边人拿它干啥，你就懂了。</p>
-<div class="cards">
-<div class="card orange"><div class="icon">🖼️</div><h3>修清楚孙子的老照片</h3><p>王婶把发黄的老照片拍下来发过去，一会儿就变清楚了，孙子小时候的样子又回来了。</p></div>
-<div class="card blue"><div class="icon">📢</div><h3>语音写村里通知</h3><p>不用打字，对着手机说几句，通知就写得整整齐齐，贴出去不丢人。</p></div>
-<div class="card"><div class="icon">🧺</div><h3>买菜算账、查个药</h3><p>一斤三块五买二斤半多少钱？药盒上写的啥意思？问一句就明白。</p></div>
-<div class="card blue"><div class="icon">✉️</div><h3>给儿子写封信</h3><p>心里话说不出口，就慢慢说给它听，它帮你写成一封像样的信。</p></div>
-<div class="card orange"><div class="icon">🔤</div><h3>看不懂英文按钮怎么办</h3><p>把屏幕拍下来发过去，它一句一句告诉你：这个是“确定”，那个别乱点。</p></div>
-<div class="card"><div class="icon">🍚</div><h3>晚饭吃啥，它帮你想</h3><p>冰箱里就剩鸡蛋和白菜？告诉它，它给你配两个菜，做法都写好。</p></div>
+<div class="cards story-card" data-story="0" tabindex="0" role="button">
+<div class="card orange story-card" data-story="1" tabindex="0" role="button"><div class="icon"><svg width="52" height="52" viewBox="0 0 60 60"><rect x="6" y="10" width="46" height="38" rx="3" fill="#fff" stroke="#222" stroke-width="3.5" transform="rotate(-3 29 29)"/><circle cx="20" cy="22" r="5" fill="#f97316"/><path d="M8 44 L24 30 L34 39 L42 32 L52 44" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/></svg></div><h3>修清楚孙子的老照片</h3><p>王婶把发黄的老照片拍下来发过去，一会儿就变清楚了，孙子小时候的样子又回来了。</p></div>
+<div class="card blue story-card" data-story="2" tabindex="0" role="button"><div class="icon"><svg width="52" height="52" viewBox="0 0 60 60"><path d="M8 26 L38 14 L38 44 L8 34 Z" fill="#fff" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 34 L18 50 L27 50 L24 36" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><path d="M44 20 q6 8 0 18 M50 15 q9 13 0 28" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/></svg></div><h3>语音写村里通知</h3><p>不用打字，对着手机说几句，通知就写得整整齐齐，贴出去不丢人。</p></div>
+<div class="card story-card" data-story="3" tabindex="0" role="button"><div class="icon"><svg width="52" height="52" viewBox="0 0 60 60"><path d="M10 26 L50 26 L44 52 L16 52 Z" fill="#fff" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 26 q10-18 20 0" fill="none" stroke="#222" stroke-width="3.5"/><path d="M18 36 L42 36 M21 45 L39 45" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="20" r="6" fill="#fdba74"/><circle cx="37" cy="18" r="6" fill="#93c5fd"/></svg></div><h3>买菜算账、查个药</h3><p>一斤三块五买二斤半多少钱？药盒上写的啥意思？问一句就明白。</p></div>
+<div class="card blue story-card" data-story="4" tabindex="0" role="button"><div class="icon"><svg width="52" height="52" viewBox="0 0 60 60"><rect x="6" y="14" width="48" height="34" rx="3" fill="#fff" stroke="#222" stroke-width="3.5" transform="rotate(2 30 31)"/><path d="M8 17 L30 34 L52 17" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/><path d="M40 40 q4-5 8 0 q-4 6-8 0" fill="#fdba74" stroke="#222" stroke-width="2.5"/></svg></div><h3>给儿子写封信</h3><p>心里话说不出口，就慢慢说给它听，它帮你写成一封像样的信。</p></div>
+<div class="card orange story-card" data-story="5" tabindex="0" role="button"><div class="icon"><svg width="52" height="52" viewBox="0 0 60 60"><text x="4" y="36" font-size="26" font-weight="800" fill="#222" font-family="Comic Sans MS,cursive" transform="rotate(-4 30 30)">abc</text><path d="M6 46 q24 6 46-2" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="14" r="7" fill="none" stroke="#f97316" stroke-width="3.5"/><path d="M47 14 h6 M50 11 v6" stroke="#f97316" stroke-width="3"/></svg></div><h3>看不懂英文按钮怎么办</h3><p>把屏幕拍下来发过去，它一句一句告诉你：这个是“确定”，那个别乱点。</p></div>
+<div class="card"><div class="icon"><svg width="52" height="52" viewBox="0 0 60 60"><path d="M8 28 L52 28 q-2 20-22 20 q-20 0-22-20" fill="#fff" stroke="#222" stroke-width="3.5"/><path d="M14 28 q16-10 32 0" fill="none" stroke="#f97316" stroke-width="3.5"/><path d="M22 14 q3-6 0-10 M32 14 q3-6 0-10 M42 14 q3-6 0-10" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><path d="M20 54 h20" stroke="#222" stroke-width="3.5" stroke-linecap="round"/></svg></div><h3>晚饭吃啥，它帮你想</h3><p>冰箱里就剩鸡蛋和白菜？告诉它，它给你配两个菜，做法都写好。</p></div>
 </div>
 </section>
 
@@ -122,28 +143,28 @@ footer p{font-size:20px}
 <div class="tool">
 <label>1. 想画啥？</label>
 <div class="chips" id="what">
-<button class="chip on" data-en="a cat">小猫</button>
-<button class="chip" data-en="a dog">小狗</button>
-<button class="chip" data-en="an old house">老房子</button>
-<button class="chip" data-en="a smiling grandma">笑呵呵的老奶奶</button>
-<button class="chip" data-en="a bowl of noodles">一碗面条</button>
+<button class="chip on" data-en="a cat" data-gloss="cat=小猫">小猫</button>
+<button class="chip" data-en="a dog" data-gloss="dog=小狗">小狗</button>
+<button class="chip" data-en="an old house" data-gloss="old house=老房子">老房子</button>
+<button class="chip" data-en="a smiling grandma" data-gloss="smiling grandma=笑呵呵的老奶奶">笑呵呵的老奶奶</button>
+<button class="chip" data-en="a bowl of noodles" data-gloss="bowl of noodles=一碗面条">一碗面条</button>
 </div>
 <label>2. 在哪儿？</label>
 <div class="chips" id="where">
-<button class="chip on" data-en="at the beach">海边</button>
-<button class="chip" data-en="in a village">村里</button>
-<button class="chip" data-en="in the mountains">山里</button>
-<button class="chip" data-en="at home">家里</button>
-<button class="chip" data-en="in a garden">花园里</button>
+<button class="chip on" data-en="at the beach" data-gloss="at the beach=在海边">海边</button>
+<button class="chip" data-en="in a village" data-gloss="in a village=在村里">村里</button>
+<button class="chip" data-en="in the mountains" data-gloss="in the mountains=在山里">山里</button>
+<button class="chip" data-en="at home" data-gloss="at home=在家里">家里</button>
+<button class="chip" data-en="in a garden" data-gloss="in a garden=在花园里">花园里</button>
 </div>
 <label>3. 啥样子的？</label>
 <div class="chips" id="style">
-<button class="chip on" data-en="cute style">可爱风格</button>
-<button class="chip" data-en="watercolor style">水彩画</button>
-<button class="chip" data-en="old photo style">老照片</button>
-<button class="chip" data-en="cartoon style">动画片</button>
+<button class="chip on" data-en="cute style" data-gloss="cute style=可爱样子">可爱风格</button>
+<button class="chip" data-en="watercolor style" data-gloss="watercolor style=水彩画样子">水彩画</button>
+<button class="chip" data-en="old photo style" data-gloss="old photo style=老照片样子">老照片</button>
+<button class="chip" data-en="cartoon style" data-gloss="cartoon style=动画片样子">动画片</button>
 </div>
-<div class="result" id="result"></div>
+<div class="result" id="result"></div><div class="gloss" id="gloss"></div>
 <button class="copy" id="copyBtn">📋 一键复制这句英文</button><span class="copied" id="copied"></span>
 </div>
 </section>
@@ -174,11 +195,32 @@ footer p{font-size:20px}
 <p>不会没关系，慢慢来。日子怎么过，它就怎么陪你过。🤗</p>
 </div></footer>
 
+
+<div class="modal" id="storyModal" role="dialog" aria-modal="true">
+<div class="modal-box">
+<h3 id="storyTitle"></h3>
+<div id="storyBody"></div>
+<p class="try">你也可以试试：不用怕弄错，慢慢来，错了再来一遍就行。</p>
+<button class="back-btn" id="storyBack" type="button">← 回去接着看</button>
+</div></div>
 <script>
-function pick(id){return document.querySelector('#'+id+' .chip.on').dataset.en}
+function pickEl(id){return document.querySelector('#'+id+' .chip.on')}
+function pick(id){return pickEl(id).dataset.en}
+function fixCombo(){
+  var what=pick('what'), where=pick('where');
+  // 老房子不能在家里/海边，自动改到村里；面条不在山里/海边，改家里；老奶奶不在海边也行保留
+  var fix=null;
+  if(what==='an old house' && (where==='at home'||where==='at the beach')) fix='in a village';
+  if(what==='a bowl of noodles' && (where==='in the mountains'||where==='at the beach'||where==='in a garden')) fix='at home';
+  if(fix){
+    document.querySelectorAll('#where .chip').forEach(function(c){c.classList.toggle('on',c.dataset.en===fix)});
+  }
+}
 function build(){
+  fixCombo();
   var s=pick('what')+' '+pick('where')+', '+pick('style')+', ultra detailed';
   document.getElementById('result').textContent=s;
+  document.getElementById('gloss').textContent='顺便记几个词：'+pickEl('what').dataset.gloss+'，'+pickEl('where').dataset.gloss+'，'+pickEl('style').dataset.gloss;
   document.getElementById('copied').textContent='';
 }
 ['what','where','style'].forEach(function(id){
@@ -195,7 +237,37 @@ document.getElementById('copyBtn').addEventListener('click',function(){
   else fallback();
   function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
 });
+
+// 抱一下
+var hugLines=['抱好啦，今天也慢慢来 🤗','不会没关系，我陪你。','抱一下，啥难事都小一点。','你已经很棒啦，真的。','慢慢来，日子长着呢。','抱紧啦，明天见！'];
+var hugIdx=0;
+document.getElementById('hugBtn').addEventListener('click',function(){
+  var man=document.getElementById('heroMan'), bub=document.getElementById('hugBubble');
+  man.classList.add('hugging');
+  man.querySelectorAll('.cheek').forEach(function(c){c.setAttribute('r','8')});
+  bub.textContent=hugLines[hugIdx%hugLines.length]; hugIdx++;
+  bub.classList.add('show');
+  setTimeout(function(){man.classList.remove('hugging');man.querySelectorAll('.cheek').forEach(function(c){c.setAttribute('r','5.5')})},650);
+});
+// 小故事弹窗
+var stories=[
+{t:'修清楚孙子的老照片',b:'<p>王婶有一张孙子小时候的照片，纸都发黄了，脸也看不清。她一直舍不得扔。</p><ol><li><b>拍下来：</b>把老照片放在桌上，用手机拍一张，拍正一点就行。</li><li><b>发过去，说一句话：</b>“帮我把这张老照片修清楚，脸不要变。”</li><li><b>等一会儿：</b>新照片就出来了，孙子的笑脸清清楚楚。王婶看了半天，笑着说像昨天拍的。</li></ol>'},
+{t:'语音写村里通知',b:'<p>村里要发个通知，打字太慢？对着手机慢慢说要通知的事儿，它帮你写整齐，你看一遍没问题再贴出去。</p>'},
+{t:'买菜算账、查个药',b:'<p>买菜算不清、药盒看不懂，就问一句。它算给你听，也把药盒上的话翻成大白话。拿不准的，再问问医生更稳妥。</p>'},
+{t:'给儿子写封信',b:'<p>心里话不好意思当面说，就慢慢说给它听，它帮你写成一封信。你改两个字，就能发给儿子了。</p>'},
+{t:'看不懂英文按钮怎么办',b:'<p>把屏幕拍下来发过去，问它“这几个按钮啥意思”。它一句一句告诉你，哪个能点，哪个别乱点。</p>'},
+{t:'晚饭吃啥，它帮你想',b:'<p>告诉它冰箱里有啥，它给你配菜谱，做法一步一步写好。照着做，不用动脑筋想菜单了。</p>'}
+];
+var modal=document.getElementById('storyModal');
+function openStory(i){document.getElementById('storyTitle').textContent=stories[i].t;document.getElementById('storyBody').innerHTML=stories[i].b;modal.classList.add('open');window.scrollTo(0,0)}
+document.querySelectorAll('.story-card').forEach(function(c){
+  c.addEventListener('click',function(){openStory(+c.dataset.story)});
+  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openStory(+c.dataset.story)}});
+});
+document.getElementById('storyBack').addEventListener('click',function(){modal.classList.remove('open')});
+modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
 build();
+document.querySelectorAll('.story-card').forEach(function(c){var d=document.createElement('div');d.className='more';d.textContent='点开看看 →';c.appendChild(d);});
 </script>
 </body>
 </html>
