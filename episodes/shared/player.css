@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#222;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:28px;margin:8px 0 4px}
+.back{font-size:19px;font-weight:700;color:#2563eb}
+.stage{position:relative;width:100%;aspect-ratio:9/16;max-height:78vh;margin:14px auto;background:#fffdf6;border:3px solid #222;border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 #222}
+.scene{position:absolute;inset:0;display:none;padding:18px}
+.scene.active{display:block}
+.scene svg{width:100%;height:100%}
+.subtitle{position:absolute;left:12px;right:12px;bottom:14px;background:#fef08a;border:3px solid #222;border-radius:14px;padding:14px 16px;font-size:clamp(20px,5.6vw,27px);font-weight:800;line-height:1.5;text-align:center;min-height:86px;display:flex;align-items:center;justify-content:center}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:rgba(255,250,240,.72);z-index:5}
+.overlay.hidden{display:none}
+.big-btn{font-size:28px;font-weight:900;padding:22px 44px;border:4px solid #222;border-radius:18px;background:#f97316;color:#fff;cursor:pointer;box-shadow:5px 5px 0 #222;font-family:inherit}
+.big-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #222}
+.progress{text-align:center;font-size:18px;font-weight:700;color:#666;margin-top:10px}
+.draw{stroke-dasharray:600;stroke-dashoffset:600}
+.scene.active .draw{animation:draw 1.6s ease forwards}
+.scene.active .draw.d2{animation-delay:.5s}.scene.active .draw.d3{animation-delay:1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pop{transform-origin:center;transform-box:fill-box}
+.scene.active .pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+.scene.active .pop.p2{animation-delay:.45s}.scene.active .pop.p3{animation-delay:.9s}.scene.active .pop.p4{animation-delay:1.35s}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
