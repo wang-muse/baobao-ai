@@ -38,6 +38,10 @@
   playBtn.addEventListener('click',function(){
     if(playing)return;playing=true;overlay.classList.add('hidden');playScene(0);
   });
-  show(0);sub.textContent='点播放，咱们慢慢看。';
+  var q=new URLSearchParams(location.search).get('scene');
+  if(q){var n=Math.min(Math.max(parseInt(q,10)||1,1),EPISODE.scenes.length);show(n-1);
+    sub.querySelectorAll('.sub-sent').forEach(function(el){el.classList.add('on')});
+    overlay.classList.add('hidden');}
+  else{show(0);sub.textContent='点播放，咱们慢慢看。';}
   progress.textContent='共 '+EPISODE.scenes.length+' 幕';
 })();
