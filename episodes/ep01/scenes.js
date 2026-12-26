@@ -29,7 +29,7 @@ function man(x,y,s,who,mood){
   +'<path d="M-20 58 Q0 42 20 58" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/></g></g>';
 }
 function bubble(x,y,w,text,color,cls){
-  return '<g class="pop '+(cls||'')+'"><g class="shake">'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="52" rx="16" fill="#fff" stroke="'+color+'" stroke-width="4"/>'
+  return '<g class="pop '+(cls||'')+'"><g class="shake">'+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="52" rx="16" fill="#fff" stroke="'+color+'" stroke-width="4"/>'
   +'<text x="'+(x+w/2)+'" y="'+(y+35)+'" font-size="26" font-weight="700" text-anchor="middle" fill="#222">'+text+'</text></g></g>';
 }
 var EPISODE={
