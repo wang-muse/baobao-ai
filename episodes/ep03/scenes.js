@@ -59,11 +59,11 @@ var EPISODE={
   +'<div class="pop p2" style="margin-top:12px;background:#dcfce7;border:3px solid #222;border-radius:16px;padding:10px 14px;font-size:18px;font-weight:700;white-space:nowrap">📷 发过去啦</div></div>'
   +'<svg viewBox="0 0 360 130" style="width:100%;height:64px">'+man(70,70,0.75,'me','happy')+man(290,70,0.75,'ai','happy')+'</svg>'},
  {text:'帮我把这张老照片变清楚，颜色也补上。',audio:'audio/scene3.mp3',
-  svg:'<div style="width:66%;margin:0 auto">'+photo()+'</div>'
+  svg:'<div style="width:66%;margin:0 auto"><div class="photo-frame"><img src="../../assets/wangshen-photo-old.jpg" alt="老照片"></div></div>'
   +'<div style="margin:14px auto 0;width:88%;background:#dcfce7;border:3px solid #222;border-radius:16px;padding:12px 16px;font-size:19px;font-weight:800;line-height:1.4"><div class="type-line">帮我把这张老照片变清楚，颜色也补上。</div></div>'},
  {text:'王婶盯着看了半天，说：“这眉眼，是我年轻时候。”',audio:'audio/scene4.mp3',
   svg:'<div style="display:flex;align-items:flex-end;gap:6px"><svg viewBox="0 0 200 260" style="width:44%">'+wangshen(100,120,1.25,0)+'</svg>'
-  +'<div style="width:52%"><div class="photo-frame" style="transform:rotate(2deg)"><img src="../../assets/wangshen-photo-new.jpg" alt="新照片"></div></div></div>'
+  +'<div style="width:52%"><div class="photo-frame" style="transform:rotate(2deg)"><img src="../../assets/wangshen-photo-old.jpg" alt="老照片"><img class="new" src="../../assets/wangshen-photo-new.jpg" alt="新照片"></div></div></div>'
   +'<svg viewBox="0 0 360 130" style="width:100%;height:90px">'+man(300,70,0.8,'me','proud')+'</svg>'},
  {text:'就两步，照片发过去，想要啥，说清楚。原照片收好，补得像不像，自己说了算。',audio:'audio/scene5.mp3',
   svg:'<svg viewBox="0 0 360 150" style="width:100%;height:56px">'+man(180,82,0.85,'ai','happy')+'</svg>'
