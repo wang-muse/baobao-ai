@@ -23,3 +23,34 @@ h1{font-size:28px;margin:8px 0 4px}
 @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 .bob{animation:bob 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.sub-sent{opacity:.28;transition:opacity .25s}
+.sub-sent.on{opacity:1}
+.shake{animation:shake 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes shake{0%,100%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(3px)}}
+.floaty{animation:floaty 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes floaty{from{transform:translateY(-4px) rotate(-1deg)}to{transform:translateY(5px) rotate(1.2deg)}}
+.arrowmove{animation:arrowmove 1.5s ease-in-out infinite alternate}
+@keyframes arrowmove{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+.wave{animation:wave 2.2s ease-in-out infinite alternate}
+@keyframes wave{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.spin-slow{animation:spin 14s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tail{animation:tail 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom left}
+@keyframes tail{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.breathe{animation:breathe 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes breathe{from{transform:scale(.97)}to{transform:scale(1.035)}}
+.blink{animation:blink 3.4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.sweat{animation:sweat 1.3s ease-in infinite}
+@keyframes sweat{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.reveal-wrap{position:absolute;inset:8px 8px 118px;border-radius:12px;overflow:hidden}
+.reveal-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reveal-line{clip-path:inset(0 100% 0 0)}
+.reveal-color{opacity:0}
+.scene.active .reveal-line{animation:revealLine var(--reveal-dur,7s) linear forwards}
+.scene.active .reveal-color{animation:revealColor var(--reveal-dur,7s) linear forwards}
+@keyframes revealLine{0%{clip-path:inset(0 100% 0 0)}62%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes revealColor{0%,58%{opacity:0}96%,100%{opacity:1}}
+.pen{position:absolute;top:44%;left:0;font-size:40px;z-index:3;opacity:0;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.25))}
+.scene.active .pen{animation:penMove var(--reveal-dur,7s) linear forwards}
+@keyframes penMove{0%{left:-4%;top:30%;opacity:1;transform:rotate(-18deg)}20%{left:22%;top:52%}40%{left:48%;top:34%}62%{left:92%;top:55%;opacity:1}72%,100%{left:98%;top:60%;opacity:0}}
