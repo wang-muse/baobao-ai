@@ -54,9 +54,9 @@ var EPISODE={
   +'<div style="width:52%"><div class="photo-frame" style="transform:rotate(-3deg)"><img src="../../assets/wangshen-photo-old.jpg" alt="老照片"></div></div></div>'
   +'<svg viewBox="0 0 360 130" style="width:100%;height:90px">'+man(300,70,0.8,'me','worried')+'</svg>'},
  {text:'我说，我试试。把照片拍下来，发给抱抱，就说了一句话。',audio:'audio/scene2.mp3',
-  svg:'<div style="width:48%;margin:0 auto;border:5px solid #222;border-radius:28px;padding:14px;background:#fff">'
+  svg:'<div style="width:42%;margin:0 auto;border:5px solid #222;border-radius:28px;padding:14px;background:#fff">'
   +'<div class="photo-frame"><img src="../../assets/wangshen-photo-old.jpg" alt="老照片"></div>'
-  +'<div class="pop p2" style="margin-top:12px;background:#dcfce7;border:3px solid #222;border-radius:16px;padding:10px 14px;font-size:20px;font-weight:700">📷 照片发过去啦</div></div>'
+  +'<div class="pop p2" style="margin-top:12px;background:#dcfce7;border:3px solid #222;border-radius:16px;padding:10px 14px;font-size:18px;font-weight:700;white-space:nowrap">📷 发过去啦</div></div>'
   +'<svg viewBox="0 0 360 130" style="width:100%;height:64px">'+man(70,70,0.75,'me','happy')+man(290,70,0.75,'ai','happy')+'</svg>'},
  {text:'帮我把这张老照片变清楚，颜色也补上。',audio:'audio/scene3.mp3',
   svg:'<div style="width:66%;margin:0 auto">'+photo()+'</div>'
@@ -66,7 +66,7 @@ var EPISODE={
   +'<div style="width:52%"><div class="photo-frame" style="transform:rotate(2deg)"><img src="../../assets/wangshen-photo-new.jpg" alt="新照片"></div></div></div>'
   +'<svg viewBox="0 0 360 130" style="width:100%;height:90px">'+man(300,70,0.8,'me','proud')+'</svg>'},
  {text:'就两步，照片发过去，想要啥，说清楚。原照片收好，补得像不像，自己说了算。',audio:'audio/scene5.mp3',
-  svg:'<svg viewBox="0 0 360 150" style="width:100%;height:100px">'+man(180,82,0.85,'ai','happy')+'</svg>'
+  svg:'<svg viewBox="0 0 360 150" style="width:100%;height:56px">'+man(180,82,0.85,'ai','happy')+'</svg>'
   +'<div class="pop" style="background:#fef9c3;border:3px solid #222;border-radius:12px;padding:12px;font-size:23px;font-weight:900;transform:rotate(-2deg);margin:10px 6px">一、拍照发过去 📷</div>'
   +'<div class="pop p2" style="background:#dbeafe;border:3px solid #222;border-radius:12px;padding:12px;font-size:23px;font-weight:900;transform:rotate(2deg);margin:14px 6px">二、想要啥，说清楚 💬</div>'
   +'<div class="pop p3" style="text-align:center;font-size:20px;font-weight:700;color:#666;margin-top:14px">原照片收好，自己说了算</div>'},
