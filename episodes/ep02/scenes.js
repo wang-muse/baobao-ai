@@ -80,21 +80,21 @@ var EPISODE={
   +'<text class="pop p2" x="128" y="215" font-size="30" font-weight="900" fill="#f97316">咚咚咚</text></svg>'},
  {text:'最出名的，ChatGPT（恰特吉匹梯），OpenAI家的。帮我搭这个网站的这位，叫Muse（缪斯），Meta家的，就是脸书那个公司。',audio:'audio/scene2.mp3',
   svg:'<svg viewBox="0 0 360 520">'+man(62,105,0.85,'ai','happy')
-  +icon('chatgpt',115,245,1.25,'')+label(115,330,'ChatGPT','恰特吉匹梯','')
-  +icon('muse',255,245,1.25,'dly1')+label(255,330,'Muse','缪斯','dly1')
-  +'<text x="180" y="430" font-size="23" font-weight="700" text-anchor="middle" fill="#666">OpenAI 家 · Meta 家</text></svg>'},
+  +icon('chatgpt',115,245,1.25,'')+label(115,322,'ChatGPT','恰特吉匹梯','')
+  +icon('muse',255,245,1.25,'dly1')+label(255,322,'Muse','缪斯','dly1')
+  +'<text x="180" y="392" font-size="23" font-weight="700" text-anchor="middle" fill="#666">OpenAI 家 · Meta 家</text></svg>'},
  {text:'Anthropic家的叫Claude（克劳德）。Google家的叫Gemini（杰米奈）。X家的叫Grok（格罗克），就是马斯克那个。',audio:'audio/scene3.mp3',
   svg:'<svg viewBox="0 0 360 520">'+man(180,92,0.8,'ai','happy')
-  +icon('claude',68,240,1.0,'')+label(68,318,'Claude','克劳德','')
-  +icon('gemini',180,240,1.0,'dly1')+label(180,318,'Gemini','杰米奈','dly1')
-  +icon('grok',292,240,1.0,'dly2')+label(292,318,'Grok','格罗克','dly2')
-  +'<text x="180" y="415" font-size="22" font-weight="700" text-anchor="middle" fill="#666">Anthropic · Google · X</text></svg>'},
+  +icon('claude',68,240,1.0,'')+label(68,308,'Claude','克劳德','')
+  +icon('gemini',180,240,1.0,'dly1')+label(180,308,'Gemini','杰米奈','dly1')
+  +icon('grok',292,240,1.0,'dly2')+label(292,308,'Grok','格罗克','dly2')
+  +'<text x="180" y="382" font-size="22" font-weight="700" text-anchor="middle" fill="#666">Anthropic · Google · X</text></svg>'},
  {text:'咱们中国的也有。DeepSeek（迪普西克），深度求索。豆包，字节跳动的。Kimi（基米），月之暗面的。',audio:'audio/scene4.mp3',
   svg:'<svg viewBox="0 0 360 520">'+man(180,92,0.8,'ai','happy')
-  +icon('deepseek',68,240,0.95,'')+label(68,318,'DeepSeek','迪普西克','')
-  +icon('doubao',180,240,0.95,'dly1')+label(180,318,'豆包','','dly1')
-  +icon('kimi',292,240,0.95,'dly2')+label(292,318,'Kimi','基米','dly2')
-  +'<text x="180" y="415" font-size="22" font-weight="700" text-anchor="middle" fill="#666">深度求索 · 字节跳动 · 月之暗面</text></svg>'},
+  +icon('deepseek',68,240,0.95,'')+label(68,308,'DeepSeek','迪普西克','')
+  +icon('doubao',180,240,0.95,'dly1')+label(180,308,'豆包','','dly1')
+  +icon('kimi',292,240,0.95,'dly2')+label(292,308,'Kimi','基米','dly2')
+  +'<text x="180" y="382" font-size="22" font-weight="700" text-anchor="middle" fill="#666">深度求索 · 字节跳动 · 月之暗面</text></svg>'},
  {text:'八个邻居，记不住没关系。以后在手机上看见图标，认得出来就行。',audio:'audio/scene5.mp3',
   svg:'<svg viewBox="0 0 360 520">'
   +icon('chatgpt',62,105,0.78,'')+icon('muse',180,105,0.78,'')+icon('claude',298,105,0.78,'')
