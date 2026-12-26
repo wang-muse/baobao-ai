@@ -54,3 +54,16 @@ h1{font-size:28px;margin:8px 0 4px}
 .pen{position:absolute;top:44%;left:0;font-size:40px;z-index:3;opacity:0;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.25))}
 .scene.active .pen{animation:penMove var(--reveal-dur,7s) linear forwards}
 @keyframes penMove{0%{left:-4%;top:30%;opacity:1;transform:rotate(-18deg)}20%{left:22%;top:52%}40%{left:48%;top:34%}62%{left:92%;top:55%;opacity:1}72%,100%{left:98%;top:60%;opacity:0}}
+.icon-draw{stroke-dasharray:500;stroke-dashoffset:500}
+.scene.active .icon-draw{animation:draw 1.8s ease forwards}
+.scene.active .dly1{animation-delay:calc(var(--reveal-dur,8s)*.38)}
+.scene.active .dly2{animation-delay:calc(var(--reveal-dur,8s)*.68)}
+.icon-fill{opacity:0}
+.scene.active .icon-fill{animation:iconFill 1s ease forwards;animation-delay:1.4s}
+.scene.active .icon-fill.dly1{animation-delay:calc(var(--reveal-dur,8s)*.38 + 1.4s)}
+.scene.active .icon-fill.dly2{animation-delay:calc(var(--reveal-dur,8s)*.68 + 1.4s)}
+@keyframes iconFill{to{opacity:1}}
+.icon-label{opacity:0}
+.scene.active .icon-label{animation:iconFill .6s ease forwards;animation-delay:1.2s}
+.scene.active .icon-label.dly1{animation-delay:calc(var(--reveal-dur,8s)*.38 + 1.2s)}
+.scene.active .icon-label.dly2{animation-delay:calc(var(--reveal-dur,8s)*.68 + 1.2s)}
