@@ -72,7 +72,7 @@ var EPISODE={
   +man(180,430,1.0,'me','proud')+'</svg>'},
  {text:'所以啊，英语半懂，也能玩。AI没那么玄乎，就是个新邻居，慢慢处。',audio:'audio/scene6.mp3',
   svg:'<svg viewBox="0 0 360 520">'+man(180,190,1.6,'ai','happy')
-  +'<g class="breathe"><ellipse class="draw d2" cx="180" cy="395" rx="150" ry="58" fill="none" stroke="#f97316" stroke-width="7"/>'
-  +'<text class="pop p3" x="180" y="412" font-size="44" font-weight="900" text-anchor="middle" fill="#222">没那么玄乎</text></g>'
-  +'<text x="180" y="490" font-size="24" font-weight="700" text-anchor="middle" fill="#2563eb">抱抱AI · 慢慢处 🤗</text></svg>'}
+  +'<g class="breathe"><ellipse class="draw d2" cx="180" cy="368" rx="150" ry="58" fill="none" stroke="#f97316" stroke-width="7"/>'
+  +'<text class="pop p3" x="180" y="385" font-size="44" font-weight="900" text-anchor="middle" fill="#222">没那么玄乎</text></g>'
+  +'<text x="180" y="442" font-size="24" font-weight="700" text-anchor="middle" fill="#2563eb">抱抱AI · 慢慢处 🤗</text></svg>'}
  ]};
