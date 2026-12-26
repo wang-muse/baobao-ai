@@ -2,9 +2,9 @@
 // 固定设定：「我」=没天线、几根头发；AI抱抱=天线+橙色腮红。每集都用这个区分。
 function face(mood){
   var eyes,mouth,brows='';
-  if(mood==='worried'){brows='<path d="M-20 -30 L-4 -24 M20 -30 L4 -24" stroke="#222" stroke-width="4" stroke-linecap="round"/>';
+  if(mood==='worried'){brows='<path d="M-20 -23 L-4 -31 M20 -23 L4 -31" stroke="#222" stroke-width="4" stroke-linecap="round"/>';
     eyes='<circle class="blink" cx="-11" cy="-14" r="4" fill="#222"/><circle class="blink" cx="11" cy="-14" r="4" fill="#222"/>';
-    mouth='<path d="M-6 4 Q0 0 6 4" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>';}
+    mouth='<path d="M-8 3 Q-4 -1 0 3 Q4 7 8 3" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>';}
   else if(mood==='stuck'){brows='<path d="M-20 -26 L-4 -31 M20 -26 L4 -31" stroke="#222" stroke-width="4.5" stroke-linecap="round"/>';
     eyes='<path d="M-17 -13 L-5 -13 M5 -13 L17 -13" stroke="#222" stroke-width="4" stroke-linecap="round"/>';
     mouth='<path d="M-8 5 L8 5" stroke="#222" stroke-width="4" stroke-linecap="round"/>';}
@@ -23,14 +23,14 @@ function man(x,y,s,who,mood){
     ? '<path d="M0 -56 L0 -42" stroke="#222" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-60" r="7" fill="#f97316" stroke="#222" stroke-width="4"/>'
     : '<path d="M-16 -40 Q-12 -56 -4 -46 M-4 -44 Q0 -60 6 -46 M8 -43 Q14 -55 18 -42" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round"/>';
   var cheeks = who==='ai' ? '<circle cx="-22" cy="-3" r="8" fill="#fdba74"/><circle cx="22" cy="-3" r="8" fill="#fdba74"/>' : '';
-  return '<g class="bob" transform="translate('+x+','+y+') scale('+s+')">'+head
+  return '<g transform="translate('+x+','+y+') scale('+s+')"><g class="bob">'+head
   +'<circle cx="0" cy="-12" r="32" fill="#fff" stroke="#222" stroke-width="5"/>'+face(mood)+cheeks
   +'<path d="M-24 34 Q-52 24 -62 -6 M24 34 Q52 24 62 -6" fill="none" stroke="#222" stroke-width="6" stroke-linecap="round"/>'
-  +'<path d="M-20 58 Q0 42 20 58" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/></g>';
+  +'<path d="M-20 58 Q0 42 20 58" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/></g></g>';
 }
 function bubble(x,y,w,text,color,cls){
-  return '<g class="pop shake '+(cls||'')+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="52" rx="16" fill="#fff" stroke="'+color+'" stroke-width="4"/>'
-  +'<text x="'+(x+w/2)+'" y="'+(y+35)+'" font-size="26" font-weight="700" text-anchor="middle" fill="#222">'+text+'</text></g>';
+  return '<g class="pop '+(cls||'')+'"><g class="shake">'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="52" rx="16" fill="#fff" stroke="'+color+'" stroke-width="4"/>'
+  +'<text x="'+(x+w/2)+'" y="'+(y+35)+'" font-size="26" font-weight="700" text-anchor="middle" fill="#222">'+text+'</text></g></g>';
 }
 var EPISODE={
  title:'第一集 · 英语半懂的我',
@@ -49,16 +49,16 @@ var EPISODE={
   +'<path d="M240 170 L238 158 L250 166 M302 170 L310 158 L312 174" fill="#fdba74" stroke="#222" stroke-width="3"/>'
   +'<circle cx="255" cy="212" r="4.5" fill="#222"/><circle cx="292" cy="210" r="4.5" fill="#222"/>'
   +'<path d="M266 232 Q274 240 284 231 M238 226 L218 220 M240 238 L222 240 M308 224 L326 216" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/></g>'
-  +bubble(105,380,150,'cat …','#2563eb','p3')+'</svg>'},
+  +bubble(105,352,150,'cat …','#2563eb','p3')+'</svg>'},
  {text:'后来我想通了。写不出，我就说中文，让它帮我翻。它翻，我复制，这不就完了吗？',audio:'audio/scene3.mp3',
   svg:'<svg viewBox="0 0 360 520">'
   +'<g class="pop"><circle cx="85" cy="58" r="20" fill="#fef08a" stroke="#f97316" stroke-width="4"/><path d="M78 82 h14 M80 90 h10" stroke="#222" stroke-width="4" stroke-linecap="round"/><path d="M52 40 L42 30 M118 40 L128 30 M85 26 L85 12" stroke="#f97316" stroke-width="4" stroke-linecap="round"/></g>'
   +man(85,185,1.05,'me','happy')+man(275,185,1.05,'ai','happy')
   +'<g class="pop floaty"><rect x="118" y="248" width="124" height="76" rx="8" fill="#fef08a" stroke="#222" stroke-width="4" transform="rotate(-3 180 286)"/>'
   +'<text x="180" y="296" font-size="25" font-weight="800" text-anchor="middle">小猫在海边</text></g>'
-  +'<g class="arrowmove"><path d="M125 362 Q180 398 235 362" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>'
-  +'<path d="M220 348 L237 362 L218 374" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/></g>'
-  +bubble(55,415,250,'a cat at the beach','#2563eb','p3')+'</svg>'},
+  +'<g class="arrowmove"><path d="M125 338 Q180 362 235 338" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>'
+  +'<path d="M220 326 L237 338 L218 350" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/></g>'
+  +bubble(55,368,250,'a cat at the beach','#2563eb','p3')+'</svg>'},
  {text:'你看，就这么一句英文，海边的小猫就出来了。我一个单词没背，图照样画。',audio:'audio/scene4.mp3',
   svg:'<div class="reveal-wrap"><img class="reveal-line" src="../../assets/cat-beach-line.jpg" alt="海边小猫线稿"><img class="reveal-color" src="../../assets/cat-beach-color.jpg" alt="海边小猫彩色"><div class="pen">✏️</div></div>'
   +'<svg viewBox="0 0 360 520" style="position:absolute;inset:0">'+man(62,105,0.8,'me','wow')+'</svg>'},
