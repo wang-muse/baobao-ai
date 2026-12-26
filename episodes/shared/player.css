@@ -101,6 +101,6 @@ h1{font-size:28px;margin:8px 0 4px}
 .photo-frame img{display:block;width:100%}
 .photo-frame .new{position:absolute;inset:0;opacity:0}
 .scene.active .photo-frame .new{animation:iconFill calc(var(--reveal-dur,8s)*.85) ease forwards;animation-delay:.4s}
-.type-line{overflow:hidden;white-space:nowrap;width:0}
+.type-line{overflow:hidden;width:0}
 .scene.active .type-line{animation:typeIn calc(var(--reveal-dur,8s)*.7) steps(20) forwards}
 @keyframes typeIn{to{width:100%}}
